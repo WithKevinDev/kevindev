@@ -9,3 +9,28 @@ body:not(.kd-entered) #stage::before, body.kd-focus #stage::before { opacity: 0;
 #kdviews:hover, #kdvol:hover { transform: translateY(-2px); }
 @media (max-width: 560px) { #stage::before { filter: blur(22px); } }
 @media (prefers-reduced-motion: reduce) { #card #links.ico-row a.ico::after, #kdviews, #kdvol { transition: none; } }
+
+/* ===== enter animation ===== */
+#enter > #ehi { grid-area: 1 / 1; }
+#enter::before { content: ""; grid-area: 1 / 1; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(255,255,255,.75); box-shadow: 0 0 40px rgba(124,242,201,.5), inset 0 0 30px rgba(124,242,201,.25); opacity: 0; transform: scale(.2); pointer-events: none; }
+#enter.gone::before { animation: kdRing .65s cubic-bezier(.2,.8,.2,1); }
+#enter.gone #entercta { animation: kdCtaOut .55s cubic-bezier(.5,0,.2,1) forwards; }
+@keyframes kdRing { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(12); } }
+@keyframes kdCtaOut { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(.93); opacity: 1; } 100% { transform: scale(1.45); opacity: 0; letter-spacing: .2em; } }
+#bg > #vid { transition: filter .9s ease; }
+body.kd-entered #card { animation: kdCardIn 1.05s cubic-bezier(.2,.9,.2,1); }
+body.kd-entered #card > * { animation: kdRise .85s cubic-bezier(.2,.9,.2,1) backwards; }
+body.kd-entered #card > #name { animation-delay: .25s; }
+body.kd-entered #card > #av { animation: kdPop .7s cubic-bezier(.22,1.5,.36,1) .4s backwards; }
+body.kd-entered #card > #slot { animation-delay: .6s; }
+body.kd-entered #card > #links { animation: none; }
+body.kd-entered #card #links a.ico { animation: kdPop .6s cubic-bezier(.22,1.5,.36,1) backwards; }
+body.kd-entered #card #links a.ico:nth-child(1) { animation-delay: .75s; }
+body.kd-entered #card #links a.ico:nth-child(2) { animation-delay: .82s; }
+body.kd-entered #card #links a.ico:nth-child(3) { animation-delay: .89s; }
+body.kd-entered #card #links a.ico:nth-child(4) { animation-delay: .96s; }
+body.kd-entered #card #links a.ico:nth-child(5) { animation-delay: 1.03s; }
+@keyframes kdCardIn { from { opacity: 0; transform: scale(.86) translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes kdRise { from { opacity: 0; transform: translateY(18px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes kdPop { from { opacity: 0; transform: scale(.4) translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { body.kd-entered #card, body.kd-entered #card > *, body.kd-entered #card #links a.ico, #enter.gone::before, #enter.gone #entercta { animation: none !important; } }
