@@ -35,3 +35,8 @@ body.kd-entered #card #links a.ico:nth-child(5) { animation-delay: 1.03s; }
 @keyframes kdPop { from { opacity: 0; transform: scale(.4) translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { body.kd-entered #card, body.kd-entered #card > *, body.kd-entered #card #links a.ico, #enter.gone::before, #enter.gone #entercta { animation: none !important; } }
 body:not(.kd-entered) #bg > #vid { animation: none; }
+
+/* before enter: no edit footage or photo is visible, only a dark glow */
+#bg > #vid, #bg > #img { transition: filter .9s ease, opacity .9s ease; }
+body:not(.kd-entered) #bg > #vid, body:not(.kd-entered) #bg > #img { opacity: 0; }
+body:not(.kd-entered) #grad { opacity: .5; }
