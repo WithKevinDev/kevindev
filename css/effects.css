@@ -38,5 +38,6 @@ body:not(.kd-entered) #bg > #vid { animation: none; }
 
 /* before enter: no edit footage or photo is visible, only a dark glow */
 #bg > #vid, #bg > #img { transition: filter .9s ease; }
-body:not(.kd-entered) #bg > #vid, body:not(.kd-entered) #bg > #img { opacity: 0; visibility: hidden; }
+/* before enter: edit plays muted + blurred (no song, no frozen frame) */
+body:not(.kd-entered) #bg > #vid, body:not(.kd-entered) #bg > #img { filter: blur(14px) brightness(.72); }
 body:not(.kd-entered) #grad { opacity: .5; }

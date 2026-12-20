@@ -141,16 +141,21 @@
   const vidEl = $('vid');
   if (vidEl) vidEl.addEventListener('volumechange', updateVolumeIcon);
   if (vidEl) {
-    // before enter: freeze on the first frame, never play
+    // before enter: play the edit muted (blurred by CSS), never with sound
     vidEl.muted = true;
-    vidEl.pause();
-    const freeze = () => { if (!entered) { try { vidEl.currentTime = 0.01; } catch (e) {} vidEl.pause(); } };
-    vidEl.addEventListener('loadeddata', freeze);
-    vidEl.addEventListener('play', () => { if (!entered) vidEl.pause(); });
+    const playMuted = () => { if (!entered) { vidEl.muted = true; if (vidEl.paused) vidEl.play().catch(() => {}); } };
+    vidEl.addEventListener('loadeddata', playMuted);
+    vidEl.addEventListener('play', () => { if (!entered) vidEl.muted = true; });
     document.addEventListener('visibilitychange', () => {
-      if (entered && !document.hidden && vidEl.paused) vidEl.play().catch(() => {});
+      if (!document.hidden && vidEl.paused) {
+        if (entered) vidEl.play().catch(() => {});
+        else playMuted();
+      }
     });
-    const resumeVid = () => { if (entered && vidEl.paused) vidEl.play().catch(() => {}); };
+    const resumeVid = () => {
+      if (entered) { if (vidEl.paused) vidEl.play().catch(() => {}); }
+      else playMuted();
+    };
     document.addEventListener('pointermove', resumeVid, { passive: true });
     document.addEventListener('pointerdown', resumeVid, { passive: true });
   }
