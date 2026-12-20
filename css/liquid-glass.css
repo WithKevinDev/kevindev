@@ -9,7 +9,7 @@
 #av.rd.has { box-shadow: 0 0 0 6px rgba(255,255,255,.07), 0 0 0 7px rgba(255,255,255,.24), 0 18px 36px -10px rgba(0,0,0,.7), 0 0 44px -8px rgba(124,242,201,.42); }
 #name { font-weight: 700; letter-spacing: .01em; }
 #card #links.ico-row { gap: 10px; margin-top: 16px; }
-#card #links.ico-row a.ico { width: 50px; height: 50px; padding: 0; border-radius: 50%; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.05)); box-shadow: inset 0 1px 1px rgba(255,255,255,.65), inset 0 -1px 1px rgba(255,255,255,.12), 0 10px 20px -10px rgba(0,0,0,.6); transition: transform .28s cubic-bezier(.22,1.4,.36,1), box-shadow .28s, background .28s; }
+#card #links.ico-row a.ico { width: 50px; height: 50px; padding: 0; border-radius: 50%; background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.38), transparent 65%), linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.05)); box-shadow: inset 0 1px 1px rgba(255,255,255,.65), inset 0 -1px 1px rgba(255,255,255,.12), 0 10px 20px -10px rgba(0,0,0,.6); transition: transform .28s cubic-bezier(.22,1.4,.36,1), box-shadow .28s, background .28s; }
 #card #links.ico-row a.ico svg { width: 22px; height: 22px; }
 #card #links.ico-row a.ico:hover, #card #links.ico-row a.ico:focus-visible { transform: translateY(-3px) scale(1.07); filter: none; background: linear-gradient(160deg, rgba(255,255,255,.32), rgba(255,255,255,.08)); box-shadow: inset 0 1px 1px rgba(255,255,255,.8), inset 0 -1px 1px rgba(255,255,255,.15), 0 0 0 1px rgba(124,242,201,.5), 0 14px 26px -10px rgba(124,242,201,.55); }
 #kdviews, #kdvol { border: 0; color: #f4f6f8; background: linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.05)); -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(1.08); backdrop-filter: blur(18px) saturate(1.8) brightness(1.08); box-shadow: inset 0 1px 1px rgba(255,255,255,.6), inset 0 -1px 1px rgba(255,255,255,.1), 0 14px 30px -14px rgba(0,0,0,.7); }
@@ -17,3 +17,4 @@
 #entercta { display: inline-block; padding: 14px 34px; border-radius: 999px; font-size: clamp(17px, 4.2vw, 22px); letter-spacing: .06em; background: linear-gradient(160deg, rgba(255,255,255,.24), rgba(255,255,255,.06)); -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8); box-shadow: inset 0 1px 1px rgba(255,255,255,.65), inset 0 -1px 1px rgba(255,255,255,.12), 0 18px 40px -16px rgba(0,0,0,.7); text-shadow: 0 2px 12px rgba(0,0,0,.4); animation: kdBreath 2.8s ease-in-out infinite; }
 @keyframes kdBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
 @media (prefers-reduced-motion: reduce) { #entercta { animation: none; } }
+#card { transition: transform .18s ease-out; will-change: transform; }

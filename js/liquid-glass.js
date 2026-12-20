@@ -43,6 +43,18 @@
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       card.style.setProperty('--lang', (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90).toFixed(0));
+      if (document.body.classList.contains('kd-entered') && r.width > 0 && r.height > 0) {
+        const rx = (e.clientX - r.left) / r.width - 0.5;
+        const ry = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(950px) rotateX(' + (-ry * 8).toFixed(2) + 'deg) rotateY(' + (rx * 10).toFixed(2) + 'deg)';
+      }
+      const btn = e.target && e.target.closest ? e.target.closest('a.ico') : null;
+      if (btn) {
+        const br = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', (e.clientX - br.left) + 'px');
+        btn.style.setProperty('--my', (e.clientY - br.top) + 'px');
+      }
     }, { passive: true });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   }
 })();

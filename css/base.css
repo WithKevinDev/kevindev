@@ -1,4 +1,4 @@
-:root { color-scheme: dark; --accent: #7cf2c9; --text: #f4f6f8; --card: rgba(255,255,255,.06); --cblur: 3px; --radius: 30px; --font: Outfit; --cardw: 420px; --glow: 0; --gsat: 1.15; --gbri: 1.03; --rim: 1; --lang: 315; }
+:root { color-scheme: dark; --accent: #7cf2c9; --text: #f4f6f8; --card: rgba(255,255,255,.06); --cblur: 3px; --radius: 30px; --font: "Space Grotesk"; --cardw: 420px; --glow: 0; --gsat: 1.15; --gbri: 1.03; --rim: 1; --lang: 315; }
 
 * { box-sizing: border-box; min-width: 0px; }
 
@@ -454,7 +454,7 @@ body.pos-upper #stage { align-items: flex-start; padding-top: calc(56px + env(sa
   * { transition: none !important; }
 }
 
-#login { position: fixed; inset: 0px; z-index: 8; display: grid; place-items: center; padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); background: rgba(4, 6, 10, 0.26); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; color: rgb(255, 255, 255); font-family: ui-rounded, "SF Pro Rounded", Nunito, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-shadow: none; }
+#login { position: fixed; inset: 0px; z-index: 8; display: grid; place-items: center; padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); background: rgba(4, 6, 10, 0.26); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; color: rgb(255, 255, 255); font-family: ui-rounded, "SF Pro Rounded", "Space Grotesk", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-shadow: none; }
 
 #login.open { opacity: 1; visibility: visible; }
 
@@ -599,7 +599,7 @@ input, textarea, select, [contenteditable] { user-select: text; }
 #kdmute svg { width: 19px; height: 19px; }
 #kdmute.off { opacity: .45; }
 #ehi { transition: opacity .3s; }
-#hello { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: Jua, Outfit, sans-serif; font-size: clamp(70px, 15vw, 128px); line-height: 1; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 60px rgba(124,242,201,.35); opacity: 0; transition: opacity .25s; }
+#hello { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: "Space Grotesk", system-ui, sans-serif; font-size: clamp(70px, 15vw, 128px); line-height: 1; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 60px rgba(124,242,201,.35); opacity: 0; transition: opacity .25s; }
 #hello span { display: inline-block; opacity: 0; transform: translateY(30px) scale(.8); filter: blur(8px); }
 #enter.hello-on #ehi { opacity: 0; }
 #enter.hello-on #hello { opacity: 1; }
@@ -623,7 +623,7 @@ input, textarea, select, [contenteditable] { user-select: text; }
 #music { position: fixed; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6; width: min(296px, calc(100vw - 120px)); margin: 0; padding: 10px 12px 11px; border-radius: 18px; background: rgba(10,14,22,.58); border: 1px solid rgba(255,255,255,.13); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 16px 40px -14px rgba(0,0,0,.85); }
 #stage { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
 @media (max-width: 560px) { #music { width: min(248px, calc(100vw - 118px)); } }
-#entercta { font-family: 'Fredoka', 'Jua', system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 6.5vw, 46px); letter-spacing: .05em; color: #fff; text-shadow: 0 4px 26px rgba(0,0,0,.5), 0 0 36px rgba(124,242,201,.45); animation: kdEnterPulse 1.8s ease-in-out infinite; }
+#entercta { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 6.5vw, 46px); letter-spacing: .05em; color: #fff; text-shadow: 0 4px 26px rgba(0,0,0,.5), 0 0 36px rgba(124,242,201,.45); animation: kdEnterPulse 1.8s ease-in-out infinite; }
 @keyframes kdEnterPulse { 0%,100% { transform: scale(1); opacity: .92; } 50% { transform: scale(1.05); opacity: 1; } }
 #bg > #vid { object-position: center 40%; }
 #kdvol { position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 16px; z-index: 7; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: rgba(10,14,22,.55); border: 1px solid rgba(255,255,255,.13); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #cfeaff; box-shadow: 0 12px 30px -12px rgba(0,0,0,.8); }
