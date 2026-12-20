@@ -37,6 +37,6 @@ body.kd-entered #card #links a.ico:nth-child(5) { animation-delay: 1.03s; }
 body:not(.kd-entered) #bg > #vid { animation: none; }
 
 /* before enter: no edit footage or photo is visible, only a dark glow */
-#bg > #vid, #bg > #img { transition: filter .9s ease, opacity .9s ease; }
-body:not(.kd-entered) #bg > #vid, body:not(.kd-entered) #bg > #img { opacity: 0; }
+#bg > #vid, #bg > #img { transition: filter .9s ease; }
+body:not(.kd-entered) #bg > #vid, body:not(.kd-entered) #bg > #img { opacity: 0; visibility: hidden; }
 body:not(.kd-entered) #grad { opacity: .5; }
