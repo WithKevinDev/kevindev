@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kevindev",
+  "compatibility_date": "2026-11-29",
+  "pages_build_output_dir": ".",
+  "kv_namespaces": [
+    {
+      "binding": "VIEWS",
+      "id": "f21ebb83091b403eab931a9f349ef567"
+    }
+  ]
+}
