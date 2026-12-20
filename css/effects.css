@@ -34,3 +34,4 @@ body.kd-entered #card #links a.ico:nth-child(5) { animation-delay: 1.03s; }
 @keyframes kdRise { from { opacity: 0; transform: translateY(18px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes kdPop { from { opacity: 0; transform: scale(.4) translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { body.kd-entered #card, body.kd-entered #card > *, body.kd-entered #card #links a.ico, #enter.gone::before, #enter.gone #entercta { animation: none !important; } }
+body:not(.kd-entered) #bg > #vid { animation: none; }

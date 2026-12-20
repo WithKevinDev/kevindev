@@ -141,14 +141,16 @@
   const vidEl = $('vid');
   if (vidEl) vidEl.addEventListener('volumechange', updateVolumeIcon);
   if (vidEl) {
+    // before enter: freeze on the first frame, never play
     vidEl.muted = true;
-    const playP = vidEl.play();
-    if (playP) playP.catch(() => {});
+    vidEl.pause();
+    const freeze = () => { if (!entered) { try { vidEl.currentTime = 0.01; } catch (e) {} vidEl.pause(); } };
+    vidEl.addEventListener('loadeddata', freeze);
+    vidEl.addEventListener('play', () => { if (!entered) vidEl.pause(); });
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && vidEl.paused) vidEl.play().catch(() => {});
+      if (entered && !document.hidden && vidEl.paused) vidEl.play().catch(() => {});
     });
-    vidEl.addEventListener('canplay', () => { if (vidEl.paused) vidEl.play().catch(() => {}); });
-    const resumeVid = () => { if (vidEl.paused) vidEl.play().catch(() => {}); };
+    const resumeVid = () => { if (entered && vidEl.paused) vidEl.play().catch(() => {}); };
     document.addEventListener('pointermove', resumeVid, { passive: true });
     document.addEventListener('pointerdown', resumeVid, { passive: true });
   }
